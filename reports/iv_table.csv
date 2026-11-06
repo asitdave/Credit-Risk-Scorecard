@@ -1,0 +1,39 @@
+feature,iv,strength,n_bins,kind,eligible
+PAY_0,0.9098,very strong (check for leakage),5,ordinal,True
+months_delinquent,0.8675,very strong (check for leakage),4,numeric,True
+max_delinquency,0.7766,very strong (check for leakage),3,numeric,True
+PAY_2,0.549,very strong (check for leakage),4,ordinal,True
+PAY_3,0.4151,strong,4,ordinal,True
+pay_ratio_min,0.3949,strong,5,numeric,True
+delinq_trend,0.3827,strong,3,numeric,True
+PAY_4,0.3515,strong,4,ordinal,True
+PAY_5,0.327,strong,4,ordinal,True
+PAY_6,0.2798,medium,4,ordinal,True
+months_zero_payment,0.2698,medium,3,numeric,True
+pay_ratio_1,0.2216,medium,4,numeric,True
+LIMIT_BAL,0.2016,medium,6,numeric,True
+PAY_AMT1,0.1781,medium,6,numeric,True
+pay_ratio_avg,0.1588,medium,5,numeric,True
+PAY_AMT2,0.1528,medium,6,numeric,True
+PAY_AMT3,0.1316,medium,6,numeric,True
+PAY_AMT4,0.1083,medium,6,numeric,True
+PAY_AMT6,0.1017,medium,6,numeric,True
+util_avg,0.0976,weak,6,numeric,True
+PAY_AMT5,0.0912,weak,6,numeric,True
+bill_trend_to_limit,0.0753,weak,3,numeric,True
+util_trend,0.0648,weak,5,numeric,True
+util_max,0.0621,weak,6,numeric,True
+util_1,0.0584,weak,6,numeric,True
+months_paid_full,0.0519,weak,5,numeric,True
+pay_amt_avg_to_limit,0.0463,weak,4,numeric,True
+months_inactive,0.0266,weak,3,numeric,True
+EDUCATION,0.0262,weak,3,nominal,True
+AGE,0.0147,unpredictive,3,numeric,False
+BILL_AMT1,0.0097,unpredictive,6,numeric,True
+SEX,0.0078,unpredictive,2,nominal,False
+BILL_AMT2,0.006,unpredictive,5,numeric,True
+BILL_AMT6,0.0056,unpredictive,3,numeric,True
+BILL_AMT3,0.0054,unpredictive,4,numeric,True
+BILL_AMT5,0.0046,unpredictive,4,numeric,True
+BILL_AMT4,0.0039,unpredictive,4,numeric,True
+MARRIAGE,0.0026,unpredictive,2,nominal,False

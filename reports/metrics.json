@@ -1,0 +1,2354 @@
+{
+  "data": {
+    "source": "openml_arff",
+    "url": "https://openml.org/data/v1/download/21854402/default-of-credit-card-clients.arff",
+    "canonical_sha256": "f6c131c25f5ea6716c1439d986550832a5ba1ed218fbbfc3013bb92bb78dcee2",
+    "n_rows": 30000,
+    "n_defaults": 6636,
+    "default_rate": 0.2212,
+    "target_definition": "default = 1 if the client defaulted on the payment due in October 2005; predictors cover Apr-Sep 2005",
+    "validation_report": {
+      "n_rows": 30000,
+      "n_cols": 25,
+      "non_integer_columns": [],
+      "null_cells": 0,
+      "duplicate_ids": 0,
+      "duplicate_rows_excl_id": 35,
+      "conflicting_label_duplicates": 21,
+      "out_of_range": {},
+      "negative_bill_amounts": {
+        "BILL_AMT1": 590,
+        "BILL_AMT2": 669,
+        "BILL_AMT3": 655,
+        "BILL_AMT4": 675,
+        "BILL_AMT5": 655,
+        "BILL_AMT6": 688
+      },
+      "target_rate": 0.2212
+    },
+    "pay_status_inconsistencies": {
+      "late_status_but_no_activity": 495,
+      "code_1_count_by_month": {
+        "PAY_0": 3688,
+        "PAY_2": 28,
+        "PAY_3": 4,
+        "PAY_4": 2,
+        "PAY_5": 0,
+        "PAY_6": 0
+      }
+    },
+    "cleaning": {
+      "EDUCATION": "codes 0,4,5,6 -> other",
+      "MARRIAGE": "code 0 -> other",
+      "PAY_status": "-2 no balance, -1 paid in full, 0 revolving, k>=1 months past due",
+      "duplicates": "kept (distinct IDs, mostly dormant accounts)",
+      "rows_dropped": 0
+    }
+  },
+  "split": {
+    "scheme": "stratified 60/20/20 random split, seed 42 (no dates => no OOT)",
+    "train": {
+      "n": 18000,
+      "defaults": 3982,
+      "default_rate": 0.2212
+    },
+    "validation": {
+      "n": 6000,
+      "defaults": 1327,
+      "default_rate": 0.2212
+    },
+    "test": {
+      "n": 6000,
+      "defaults": 1327,
+      "default_rate": 0.2212
+    }
+  },
+  "scorecard_development": {
+    "selected_features": [
+      "PAY_0",
+      "max_delinquency",
+      "PAY_3",
+      "PAY_5",
+      "months_zero_payment",
+      "LIMIT_BAL",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "util_avg",
+      "PAY_AMT5",
+      "bill_trend_to_limit",
+      "pay_amt_avg_to_limit"
+    ],
+    "iv_table": [
+      {
+        "feature": "PAY_0",
+        "iv": 0.90976,
+        "strength": "very strong (check for leakage)",
+        "n_bins": 5,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "months_delinquent",
+        "iv": 0.867513,
+        "strength": "very strong (check for leakage)",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "max_delinquency",
+        "iv": 0.776551,
+        "strength": "very strong (check for leakage)",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_2",
+        "iv": 0.549022,
+        "strength": "very strong (check for leakage)",
+        "n_bins": 4,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_3",
+        "iv": 0.415084,
+        "strength": "strong",
+        "n_bins": 4,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "pay_ratio_min",
+        "iv": 0.394872,
+        "strength": "strong",
+        "n_bins": 5,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "delinq_trend",
+        "iv": 0.382686,
+        "strength": "strong",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_4",
+        "iv": 0.35147,
+        "strength": "strong",
+        "n_bins": 4,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_5",
+        "iv": 0.326986,
+        "strength": "strong",
+        "n_bins": 4,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_6",
+        "iv": 0.279791,
+        "strength": "medium",
+        "n_bins": 4,
+        "kind": "ordinal",
+        "eligible": true
+      },
+      {
+        "feature": "months_zero_payment",
+        "iv": 0.269811,
+        "strength": "medium",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "pay_ratio_1",
+        "iv": 0.221622,
+        "strength": "medium",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "LIMIT_BAL",
+        "iv": 0.201622,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT1",
+        "iv": 0.178102,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "pay_ratio_avg",
+        "iv": 0.158756,
+        "strength": "medium",
+        "n_bins": 5,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT2",
+        "iv": 0.152763,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT3",
+        "iv": 0.131568,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT4",
+        "iv": 0.108307,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT6",
+        "iv": 0.101657,
+        "strength": "medium",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "util_avg",
+        "iv": 0.097616,
+        "strength": "weak",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "PAY_AMT5",
+        "iv": 0.091199,
+        "strength": "weak",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "bill_trend_to_limit",
+        "iv": 0.075266,
+        "strength": "weak",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "util_trend",
+        "iv": 0.064822,
+        "strength": "weak",
+        "n_bins": 5,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "util_max",
+        "iv": 0.062081,
+        "strength": "weak",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "util_1",
+        "iv": 0.058365,
+        "strength": "weak",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "months_paid_full",
+        "iv": 0.051873,
+        "strength": "weak",
+        "n_bins": 5,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "pay_amt_avg_to_limit",
+        "iv": 0.046282,
+        "strength": "weak",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "months_inactive",
+        "iv": 0.026648,
+        "strength": "weak",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "EDUCATION",
+        "iv": 0.026239,
+        "strength": "weak",
+        "n_bins": 3,
+        "kind": "nominal",
+        "eligible": true
+      },
+      {
+        "feature": "AGE",
+        "iv": 0.014714,
+        "strength": "unpredictive",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": false
+      },
+      {
+        "feature": "BILL_AMT1",
+        "iv": 0.009672,
+        "strength": "unpredictive",
+        "n_bins": 6,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "SEX",
+        "iv": 0.00776,
+        "strength": "unpredictive",
+        "n_bins": 2,
+        "kind": "nominal",
+        "eligible": false
+      },
+      {
+        "feature": "BILL_AMT2",
+        "iv": 0.00598,
+        "strength": "unpredictive",
+        "n_bins": 5,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "BILL_AMT6",
+        "iv": 0.005568,
+        "strength": "unpredictive",
+        "n_bins": 3,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "BILL_AMT3",
+        "iv": 0.005428,
+        "strength": "unpredictive",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "BILL_AMT5",
+        "iv": 0.004594,
+        "strength": "unpredictive",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "BILL_AMT4",
+        "iv": 0.003877,
+        "strength": "unpredictive",
+        "n_bins": 4,
+        "kind": "numeric",
+        "eligible": true
+      },
+      {
+        "feature": "MARRIAGE",
+        "iv": 0.002585,
+        "strength": "unpredictive",
+        "n_bins": 2,
+        "kind": "nominal",
+        "eligible": false
+      }
+    ],
+    "selection_log": [
+      {
+        "feature": "BILL_AMT1",
+        "step": "1_iv",
+        "reason": "IV 0.010 < 0.02"
+      },
+      {
+        "feature": "BILL_AMT2",
+        "step": "1_iv",
+        "reason": "IV 0.006 < 0.02"
+      },
+      {
+        "feature": "BILL_AMT6",
+        "step": "1_iv",
+        "reason": "IV 0.006 < 0.02"
+      },
+      {
+        "feature": "BILL_AMT3",
+        "step": "1_iv",
+        "reason": "IV 0.005 < 0.02"
+      },
+      {
+        "feature": "BILL_AMT5",
+        "step": "1_iv",
+        "reason": "IV 0.005 < 0.02"
+      },
+      {
+        "feature": "BILL_AMT4",
+        "step": "1_iv",
+        "reason": "IV 0.004 < 0.02"
+      },
+      {
+        "feature": "months_delinquent",
+        "step": "2_corr",
+        "reason": "|r|=0.75 with PAY_0 (higher IV)"
+      },
+      {
+        "feature": "pay_ratio_min",
+        "step": "2_corr",
+        "reason": "|r|=0.71 with max_delinquency (higher IV)"
+      },
+      {
+        "feature": "util_trend",
+        "step": "2_corr",
+        "reason": "|r|=0.82 with bill_trend_to_limit (higher IV)"
+      },
+      {
+        "feature": "util_max",
+        "step": "2_corr",
+        "reason": "|r|=0.87 with util_avg (higher IV)"
+      },
+      {
+        "feature": "util_1",
+        "step": "2_corr",
+        "reason": "|r|=0.84 with util_avg (higher IV)"
+      },
+      {
+        "feature": "delinq_trend",
+        "step": "3_vif",
+        "reason": "VIF 6.8 > 5.0"
+      },
+      {
+        "feature": "months_paid_full",
+        "step": "4_sign",
+        "reason": "coef +0.510 >= 0"
+      },
+      {
+        "feature": "months_inactive",
+        "step": "4_sign",
+        "reason": "coef +0.175 >= 0"
+      },
+      {
+        "feature": "PAY_2",
+        "step": "4_sign",
+        "reason": "coef +0.047 >= 0"
+      },
+      {
+        "feature": "pay_ratio_avg",
+        "step": "5_pvalue",
+        "reason": "p=0.711 >= 0.05"
+      },
+      {
+        "feature": "PAY_4",
+        "step": "5_pvalue",
+        "reason": "p=0.609 >= 0.05"
+      },
+      {
+        "feature": "PAY_AMT1",
+        "step": "5_pvalue",
+        "reason": "p=0.466 >= 0.05"
+      },
+      {
+        "feature": "PAY_AMT6",
+        "step": "5_pvalue",
+        "reason": "p=0.236 >= 0.05"
+      },
+      {
+        "feature": "EDUCATION",
+        "step": "5_pvalue",
+        "reason": "p=0.170 >= 0.05"
+      },
+      {
+        "feature": "PAY_AMT4",
+        "step": "5_pvalue",
+        "reason": "p=0.129 >= 0.05"
+      },
+      {
+        "feature": "PAY_6",
+        "step": "5_pvalue",
+        "reason": "p=0.253 >= 0.05"
+      },
+      {
+        "feature": "pay_ratio_1",
+        "step": "5_pvalue",
+        "reason": "p=0.130 >= 0.05"
+      }
+    ],
+    "coefficients": [
+      {
+        "term": "const",
+        "coef": -1.253606,
+        "std_err": 0.0206,
+        "z": -60.855233,
+        "p_value": 0.0,
+        "vif": null,
+        "iv": null
+      },
+      {
+        "term": "PAY_0",
+        "coef": -0.651667,
+        "std_err": 0.026595,
+        "z": -24.503276,
+        "p_value": 0.0,
+        "vif": 1.901352,
+        "iv": 0.90976
+      },
+      {
+        "term": "max_delinquency",
+        "coef": -0.260118,
+        "std_err": 0.036762,
+        "z": -7.075704,
+        "p_value": 0.0,
+        "vif": 2.891164,
+        "iv": 0.776551
+      },
+      {
+        "term": "PAY_3",
+        "coef": -0.0952,
+        "std_err": 0.039565,
+        "z": -2.40617,
+        "p_value": 0.016121,
+        "vif": 1.906517,
+        "iv": 0.415084
+      },
+      {
+        "term": "PAY_5",
+        "coef": -0.189289,
+        "std_err": 0.040602,
+        "z": -4.662016,
+        "p_value": 3e-06,
+        "vif": 1.538267,
+        "iv": 0.326986
+      },
+      {
+        "term": "months_zero_payment",
+        "coef": -0.174662,
+        "std_err": 0.052683,
+        "z": -3.315355,
+        "p_value": 0.000915,
+        "vif": 1.822634,
+        "iv": 0.269811
+      },
+      {
+        "term": "LIMIT_BAL",
+        "coef": -0.33477,
+        "std_err": 0.058851,
+        "z": -5.688444,
+        "p_value": 0.0,
+        "vif": 1.763898,
+        "iv": 0.201622
+      },
+      {
+        "term": "PAY_AMT2",
+        "coef": -0.144243,
+        "std_err": 0.069466,
+        "z": -2.076443,
+        "p_value": 0.037853,
+        "vif": 1.88258,
+        "iv": 0.152763
+      },
+      {
+        "term": "PAY_AMT3",
+        "coef": -0.239502,
+        "std_err": 0.07219,
+        "z": -3.317666,
+        "p_value": 0.000908,
+        "vif": 1.76123,
+        "iv": 0.131568
+      },
+      {
+        "term": "util_avg",
+        "coef": -0.497594,
+        "std_err": 0.08049,
+        "z": -6.182052,
+        "p_value": 0.0,
+        "vif": 1.529719,
+        "iv": 0.097616
+      },
+      {
+        "term": "PAY_AMT5",
+        "coef": -0.19814,
+        "std_err": 0.089297,
+        "z": -2.21889,
+        "p_value": 0.026494,
+        "vif": 1.796734,
+        "iv": 0.091199
+      },
+      {
+        "term": "bill_trend_to_limit",
+        "coef": -0.243806,
+        "std_err": 0.079707,
+        "z": -3.058775,
+        "p_value": 0.002222,
+        "vif": 1.166023,
+        "iv": 0.075266
+      },
+      {
+        "term": "pay_amt_avg_to_limit",
+        "coef": -0.489449,
+        "std_err": 0.109707,
+        "z": -4.461402,
+        "p_value": 8e-06,
+        "vif": 1.436901,
+        "iv": 0.046282
+      }
+    ],
+    "scaling": {
+      "base_score": 600,
+      "base_odds": 50,
+      "pdo": 20,
+      "factor": 28.853901,
+      "offset": 487.122876
+    },
+    "binning": {
+      "min_bin_frac": 0.05,
+      "max_bins": 6,
+      "iv_min": 0.02,
+      "corr_max": 0.7,
+      "vif_max": 5.0
+    },
+    "points_table": [
+      {
+        "characteristic": "PAY_0",
+        "attribute": "-2",
+        "count": 1620,
+        "bad_rate": 0.124691,
+        "woe": 0.688147,
+        "points": 57
+      },
+      {
+        "characteristic": "PAY_0",
+        "attribute": "-1",
+        "count": 3419,
+        "bad_rate": 0.165253,
+        "woe": 0.360474,
+        "points": 50
+      },
+      {
+        "characteristic": "PAY_0",
+        "attribute": "0",
+        "count": 8807,
+        "bad_rate": 0.126377,
+        "woe": 0.674529,
+        "points": 56
+      },
+      {
+        "characteristic": "PAY_0",
+        "attribute": "1",
+        "count": 2269,
+        "bad_rate": 0.343764,
+        "woe": -0.612207,
+        "points": 32
+      },
+      {
+        "characteristic": "PAY_0",
+        "attribute": "2, 3, 4, 5, 6, 7, 8",
+        "count": 1885,
+        "bad_rate": 0.701326,
+        "woe": -2.11158,
+        "points": 4
+      },
+      {
+        "characteristic": "max_delinquency",
+        "attribute": "(-inf, 0.5]",
+        "count": 11888,
+        "bad_rate": 0.113728,
+        "woe": 0.794423,
+        "points": 50
+      },
+      {
+        "characteristic": "max_delinquency",
+        "attribute": "(0.5, 1.5]",
+        "count": 1049,
+        "bad_rate": 0.261201,
+        "woe": -0.219911,
+        "points": 42
+      },
+      {
+        "characteristic": "max_delinquency",
+        "attribute": "(1.5, inf]",
+        "count": 5063,
+        "bad_rate": 0.465337,
+        "woe": -1.11962,
+        "points": 35
+      },
+      {
+        "characteristic": "PAY_3",
+        "attribute": "-2",
+        "count": 2449,
+        "bad_rate": 0.18089,
+        "woe": 0.250981,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_3",
+        "attribute": "-1",
+        "count": 3567,
+        "bad_rate": 0.155873,
+        "woe": 0.430058,
+        "points": 45
+      },
+      {
+        "characteristic": "PAY_3",
+        "attribute": "0, 1",
+        "count": 9455,
+        "bad_rate": 0.175357,
+        "woe": 0.289421,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_3",
+        "attribute": "2, 3, 4, 5, 6, 7, 8",
+        "count": 2529,
+        "bad_rate": 0.523922,
+        "woe": -1.354193,
+        "points": 40
+      },
+      {
+        "characteristic": "PAY_5",
+        "attribute": "-2",
+        "count": 2732,
+        "bad_rate": 0.193631,
+        "woe": 0.167401,
+        "points": 45
+      },
+      {
+        "characteristic": "PAY_5",
+        "attribute": "-1",
+        "count": 3300,
+        "bad_rate": 0.163939,
+        "woe": 0.369994,
+        "points": 46
+      },
+      {
+        "characteristic": "PAY_5",
+        "attribute": "0",
+        "count": 10182,
+        "bad_rate": 0.189157,
+        "woe": 0.196828,
+        "points": 45
+      },
+      {
+        "characteristic": "PAY_5",
+        "attribute": "2, 3, 4, 5, 6, 7, 8",
+        "count": 1786,
+        "bad_rate": 0.552072,
+        "woe": -1.467395,
+        "points": 36
+      },
+      {
+        "characteristic": "months_zero_payment",
+        "attribute": "(-inf, 0.5]",
+        "count": 9197,
+        "bad_rate": 0.135479,
+        "woe": 0.594553,
+        "points": 47
+      },
+      {
+        "characteristic": "months_zero_payment",
+        "attribute": "(0.5, 1.5]",
+        "count": 3316,
+        "bad_rate": 0.298854,
+        "woe": -0.405997,
+        "points": 42
+      },
+      {
+        "characteristic": "months_zero_payment",
+        "attribute": "(1.5, inf]",
+        "count": 5487,
+        "bad_rate": 0.318024,
+        "woe": -0.495755,
+        "points": 41
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(-inf, 3e+04]",
+        "count": 2439,
+        "bad_rate": 0.366954,
+        "woe": -0.713395,
+        "points": 37
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(3e+04, 7e+04]",
+        "count": 3105,
+        "bad_rate": 0.277939,
+        "woe": -0.304115,
+        "points": 41
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(7e+04, 1.4e+05]",
+        "count": 3622,
+        "bad_rate": 0.23661,
+        "woe": -0.087513,
+        "points": 43
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(1.4e+05, 2.4e+05]",
+        "count": 4637,
+        "bad_rate": 0.175329,
+        "woe": 0.289369,
+        "points": 46
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(2.4e+05, 3.6e+05]",
+        "count": 2714,
+        "bad_rate": 0.146279,
+        "woe": 0.504581,
+        "points": 48
+      },
+      {
+        "characteristic": "LIMIT_BAL",
+        "attribute": "(3.6e+05, inf]",
+        "count": 1483,
+        "bad_rate": 0.105866,
+        "woe": 0.872406,
+        "points": 52
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(-inf, 0]",
+        "count": 3269,
+        "bad_rate": 0.335577,
+        "woe": -0.575624,
+        "points": 41
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(0, 2012]",
+        "count": 5738,
+        "bad_rate": 0.235274,
+        "woe": -0.079956,
+        "points": 43
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(2012, 3400]",
+        "count": 2724,
+        "bad_rate": 0.213656,
+        "woe": 0.043931,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(3400, 5000]",
+        "count": 1954,
+        "bad_rate": 0.194985,
+        "woe": 0.158479,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(5000, 7758]",
+        "count": 1616,
+        "bad_rate": 0.147896,
+        "woe": 0.491004,
+        "points": 46
+      },
+      {
+        "characteristic": "PAY_AMT2",
+        "attribute": "(7758, inf]",
+        "count": 2699,
+        "bad_rate": 0.123379,
+        "woe": 0.701056,
+        "points": 47
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(-inf, 0]",
+        "count": 3617,
+        "bad_rate": 0.322643,
+        "woe": -0.517041,
+        "points": 40
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(0, 2000]",
+        "count": 6412,
+        "bad_rate": 0.22957,
+        "woe": -0.047963,
+        "points": 43
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(2000, 3000]",
+        "count": 1897,
+        "bad_rate": 0.214022,
+        "woe": 0.041486,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(3000, 4523]",
+        "count": 1575,
+        "bad_rate": 0.193651,
+        "woe": 0.166748,
+        "points": 45
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(4523, 7000]",
+        "count": 1830,
+        "bad_rate": 0.156284,
+        "woe": 0.426249,
+        "points": 47
+      },
+      {
+        "characteristic": "PAY_AMT3",
+        "attribute": "(7000, inf]",
+        "count": 2669,
+        "bad_rate": 0.129637,
+        "woe": 0.644479,
+        "points": 48
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(-inf, 0.3641]",
+        "count": 9901,
+        "bad_rate": 0.179578,
+        "woe": 0.260523,
+        "points": 47
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(0.3641, 0.4478]",
+        "count": 900,
+        "bad_rate": 0.196667,
+        "woe": 0.146662,
+        "points": 46
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(0.4478, 0.6104]",
+        "count": 1800,
+        "bad_rate": 0.233333,
+        "woe": -0.069712,
+        "points": 43
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(0.6104, 0.8226]",
+        "count": 2700,
+        "bad_rate": 0.265926,
+        "woe": -0.24352,
+        "points": 40
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(0.8226, 0.8889]",
+        "count": 900,
+        "bad_rate": 0.316667,
+        "woe": -0.490275,
+        "points": 37
+      },
+      {
+        "characteristic": "util_avg",
+        "attribute": "(0.8889, inf]",
+        "count": 1799,
+        "bad_rate": 0.335742,
+        "woe": -0.57655,
+        "points": 35
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(-inf, 0]",
+        "count": 4065,
+        "bad_rate": 0.290037,
+        "woe": -0.363514,
+        "points": 42
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(0, 2000]",
+        "count": 6483,
+        "bad_rate": 0.235231,
+        "woe": -0.079687,
+        "points": 43
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(2000, 2897]",
+        "count": 1153,
+        "bad_rate": 0.212489,
+        "woe": 0.05003,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(2897, 4003]",
+        "count": 1803,
+        "bad_rate": 0.195785,
+        "woe": 0.153312,
+        "points": 44
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(4003, 9300]",
+        "count": 2699,
+        "bad_rate": 0.168951,
+        "woe": 0.333736,
+        "points": 46
+      },
+      {
+        "characteristic": "PAY_AMT5",
+        "attribute": "(9300, inf]",
+        "count": 1797,
+        "bad_rate": 0.124652,
+        "woe": 0.688714,
+        "points": 48
+      },
+      {
+        "characteristic": "bill_trend_to_limit",
+        "attribute": "(-inf, -0.0294]",
+        "count": 4502,
+        "bad_rate": 0.293869,
+        "woe": -0.382024,
+        "points": 41
+      },
+      {
+        "characteristic": "bill_trend_to_limit",
+        "attribute": "(-0.0294, 0]",
+        "count": 3451,
+        "bad_rate": 0.242538,
+        "woe": -0.120061,
+        "points": 43
+      },
+      {
+        "characteristic": "bill_trend_to_limit",
+        "attribute": "(0, inf]",
+        "count": 10047,
+        "bad_rate": 0.181348,
+        "woe": 0.248562,
+        "points": 45
+      },
+      {
+        "characteristic": "pay_amt_avg_to_limit",
+        "attribute": "(-inf, 0.000226]",
+        "count": 901,
+        "bad_rate": 0.374029,
+        "woe": -0.744093,
+        "points": 33
+      },
+      {
+        "characteristic": "pay_amt_avg_to_limit",
+        "attribute": "(0.000226, 0.06442]",
+        "count": 14400,
+        "bad_rate": 0.220278,
+        "woe": 0.005467,
+        "points": 44
+      },
+      {
+        "characteristic": "pay_amt_avg_to_limit",
+        "attribute": "(0.06442, 0.08612]",
+        "count": 900,
+        "bad_rate": 0.197778,
+        "woe": 0.139661,
+        "points": 46
+      },
+      {
+        "characteristic": "pay_amt_avg_to_limit",
+        "attribute": "(0.08612, inf]",
+        "count": 1799,
+        "bad_rate": 0.16398,
+        "woe": 0.369079,
+        "points": 49
+      }
+    ],
+    "score_range_train": [
+      429,
+      580
+    ],
+    "cv5_train": {
+      "folds": [
+        {
+          "fold": 0,
+          "auc": 0.772937,
+          "gini": 0.545874,
+          "ks": 0.429967,
+          "n_features": 12
+        },
+        {
+          "fold": 1,
+          "auc": 0.775117,
+          "gini": 0.550234,
+          "ks": 0.417729,
+          "n_features": 13
+        },
+        {
+          "fold": 2,
+          "auc": 0.785108,
+          "gini": 0.570216,
+          "ks": 0.445075,
+          "n_features": 10
+        },
+        {
+          "fold": 3,
+          "auc": 0.781896,
+          "gini": 0.563792,
+          "ks": 0.435001,
+          "n_features": 13
+        },
+        {
+          "fold": 4,
+          "auc": 0.773457,
+          "gini": 0.546913,
+          "ks": 0.415219,
+          "n_features": 10
+        }
+      ],
+      "auc_mean": 0.777703,
+      "gini_mean": 0.555406,
+      "ks_mean": 0.428598,
+      "auc_std": 0.005474,
+      "gini_std": 0.010948,
+      "ks_std": 0.012364,
+      "feature_selection_frequency": {
+        "PAY_0": 5,
+        "max_delinquency": 5,
+        "PAY_5": 5,
+        "months_zero_payment": 5,
+        "LIMIT_BAL": 5,
+        "PAY_AMT3": 5,
+        "util_avg": 5,
+        "bill_trend_to_limit": 5,
+        "pay_amt_avg_to_limit": 5,
+        "PAY_AMT2": 4,
+        "PAY_3": 3,
+        "PAY_AMT5": 2,
+        "PAY_AMT1": 1,
+        "pay_ratio_1": 1,
+        "PAY_6": 1,
+        "PAY_AMT4": 1
+      }
+    },
+    "train_metrics": {
+      "auc": 0.779749,
+      "gini": 0.559498,
+      "ks": 0.423016,
+      "pr_auc": 0.546058,
+      "brier": 0.134859,
+      "log_loss": 0.430404,
+      "ece": 0.01313,
+      "mean_pd": 0.221222,
+      "observed_default_rate": 0.221222
+    },
+    "validation_metrics": {
+      "auc": 0.767823,
+      "gini": 0.535646,
+      "ks": 0.409425,
+      "pr_auc": 0.524203,
+      "brier": 0.137374,
+      "log_loss": 0.438013,
+      "ece": 0.014207,
+      "mean_pd": 0.217586,
+      "observed_default_rate": 0.221167
+    }
+  },
+  "xgboost_development": {
+    "hyperparameters": {
+      "max_depth": 6,
+      "learning_rate": 0.02,
+      "min_child_weight": 50,
+      "subsample": 0.6,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 0.5,
+      "gamma": 0.1,
+      "n_estimators": 503,
+      "objective": "binary:logistic",
+      "tree_method": "hist",
+      "early_stopping_rounds": 100,
+      "search": "40-candidate random search"
+    },
+    "monotone_constraints": {
+      "delay_0": 1,
+      "delay_2": 1,
+      "delay_3": 1,
+      "delay_4": 1,
+      "delay_5": 1,
+      "delay_6": 1,
+      "months_delinquent": 1,
+      "max_delinquency": 1,
+      "util_1": 1,
+      "util_avg": 1,
+      "util_max": 1,
+      "LIMIT_BAL": -1,
+      "pay_ratio_1": -1,
+      "pay_ratio_avg": -1,
+      "pay_ratio_min": -1,
+      "pay_amt_avg_to_limit": -1
+    },
+    "n_features": 49,
+    "features": [
+      "delay_0",
+      "delay_2",
+      "delay_3",
+      "delay_4",
+      "delay_5",
+      "delay_6",
+      "months_delinquent",
+      "max_delinquency",
+      "util_1",
+      "util_avg",
+      "util_max",
+      "LIMIT_BAL",
+      "pay_ratio_1",
+      "pay_ratio_avg",
+      "pay_ratio_min",
+      "pay_amt_avg_to_limit",
+      "inactive_0",
+      "inactive_2",
+      "inactive_3",
+      "inactive_4",
+      "inactive_5",
+      "inactive_6",
+      "paid_full_0",
+      "paid_full_2",
+      "paid_full_3",
+      "paid_full_4",
+      "paid_full_5",
+      "paid_full_6",
+      "months_inactive",
+      "months_paid_full",
+      "delinq_trend",
+      "util_trend",
+      "bill_trend_to_limit",
+      "months_zero_payment",
+      "edu_graduate_school",
+      "edu_university",
+      "edu_high_school",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "monotonicity_violations": {
+      "delay_0": 0,
+      "delay_2": 0,
+      "delay_3": 0,
+      "delay_4": 0,
+      "delay_5": 0,
+      "delay_6": 0,
+      "months_delinquent": 0,
+      "max_delinquency": 0,
+      "util_1": 0,
+      "util_avg": 0,
+      "util_max": 0,
+      "LIMIT_BAL": 0,
+      "pay_ratio_1": 0,
+      "pay_ratio_avg": 0,
+      "pay_ratio_min": 0,
+      "pay_amt_avg_to_limit": 0
+    },
+    "top_trials": [
+      {
+        "subsample": 0.6,
+        "reg_lambda": 0.5,
+        "min_child_weight": 50,
+        "max_depth": 6,
+        "learning_rate": 0.02,
+        "gamma": 0.1,
+        "colsample_bytree": 0.6,
+        "trial": 9,
+        "best_iteration": 502,
+        "val_auc": 0.788217,
+        "val_logloss": 0.425666
+      },
+      {
+        "subsample": 0.6,
+        "reg_lambda": 5.0,
+        "min_child_weight": 20,
+        "max_depth": 5,
+        "learning_rate": 0.01,
+        "gamma": 0.1,
+        "colsample_bytree": 0.8,
+        "trial": 17,
+        "best_iteration": 797,
+        "val_auc": 0.787799,
+        "val_logloss": 0.425396
+      },
+      {
+        "subsample": 0.6,
+        "reg_lambda": 2.0,
+        "min_child_weight": 50,
+        "max_depth": 4,
+        "learning_rate": 0.01,
+        "gamma": 1.0,
+        "colsample_bytree": 1.0,
+        "trial": 20,
+        "best_iteration": 755,
+        "val_auc": 0.787239,
+        "val_logloss": 0.426109
+      },
+      {
+        "subsample": 0.9,
+        "reg_lambda": 5.0,
+        "min_child_weight": 20,
+        "max_depth": 6,
+        "learning_rate": 0.02,
+        "gamma": 0.1,
+        "colsample_bytree": 1.0,
+        "trial": 4,
+        "best_iteration": 270,
+        "val_auc": 0.787185,
+        "val_logloss": 0.42539
+      },
+      {
+        "subsample": 0.8,
+        "reg_lambda": 1.0,
+        "min_child_weight": 50,
+        "max_depth": 4,
+        "learning_rate": 0.02,
+        "gamma": 0.5,
+        "colsample_bytree": 0.8,
+        "trial": 5,
+        "best_iteration": 435,
+        "val_auc": 0.787064,
+        "val_logloss": 0.425931
+      },
+      {
+        "subsample": 0.8,
+        "reg_lambda": 1.0,
+        "min_child_weight": 20,
+        "max_depth": 6,
+        "learning_rate": 0.01,
+        "gamma": 0.1,
+        "colsample_bytree": 1.0,
+        "trial": 27,
+        "best_iteration": 540,
+        "val_auc": 0.787064,
+        "val_logloss": 0.42568
+      },
+      {
+        "subsample": 0.9,
+        "reg_lambda": 2.0,
+        "min_child_weight": 10,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "gamma": 0.0,
+        "colsample_bytree": 0.8,
+        "trial": 25,
+        "best_iteration": 195,
+        "val_auc": 0.786711,
+        "val_logloss": 0.425558
+      },
+      {
+        "subsample": 0.8,
+        "reg_lambda": 2.0,
+        "min_child_weight": 10,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "gamma": 1.0,
+        "colsample_bytree": 1.0,
+        "trial": 31,
+        "best_iteration": 84,
+        "val_auc": 0.786421,
+        "val_logloss": 0.426451
+      },
+      {
+        "subsample": 0.6,
+        "reg_lambda": 1.0,
+        "min_child_weight": 50,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "gamma": 0.0,
+        "colsample_bytree": 0.7,
+        "trial": 32,
+        "best_iteration": 103,
+        "val_auc": 0.786326,
+        "val_logloss": 0.426339
+      },
+      {
+        "subsample": 0.7,
+        "reg_lambda": 5.0,
+        "min_child_weight": 10,
+        "max_depth": 4,
+        "learning_rate": 0.01,
+        "gamma": 1.0,
+        "colsample_bytree": 0.8,
+        "trial": 12,
+        "best_iteration": 804,
+        "val_auc": 0.786313,
+        "val_logloss": 0.426134
+      }
+    ],
+    "cv5_train": {
+      "folds": [
+        {
+          "fold": 0,
+          "auc": 0.789087,
+          "gini": 0.578173,
+          "ks": 0.446695
+        },
+        {
+          "fold": 1,
+          "auc": 0.786982,
+          "gini": 0.573964,
+          "ks": 0.43393
+        },
+        {
+          "fold": 2,
+          "auc": 0.791262,
+          "gini": 0.582525,
+          "ks": 0.441758
+        },
+        {
+          "fold": 3,
+          "auc": 0.787163,
+          "gini": 0.574327,
+          "ks": 0.443164
+        },
+        {
+          "fold": 4,
+          "auc": 0.782276,
+          "gini": 0.564552,
+          "ks": 0.434282
+        }
+      ],
+      "auc_mean": 0.787354,
+      "gini_mean": 0.574708,
+      "ks_mean": 0.439966,
+      "auc_std": 0.003326,
+      "gini_std": 0.006651,
+      "ks_std": 0.005645
+    },
+    "train_metrics": {
+      "auc": 0.825378,
+      "gini": 0.650757,
+      "ks": 0.491649,
+      "pr_auc": 0.617787,
+      "brier": 0.124667,
+      "log_loss": 0.397773,
+      "ece": 0.017387,
+      "mean_pd": 0.221513,
+      "observed_default_rate": 0.221222
+    },
+    "validation_metrics": {
+      "auc": 0.788217,
+      "gini": 0.576434,
+      "ks": 0.441193,
+      "pr_auc": 0.556391,
+      "brier": 0.133762,
+      "log_loss": 0.425666,
+      "ece": 0.008713,
+      "mean_pd": 0.218523,
+      "observed_default_rate": 0.221167
+    }
+  },
+  "scorecard": {
+    "test": {
+      "auc": {
+        "value": 0.759577,
+        "ci95": [
+          0.744373,
+          0.775213
+        ]
+      },
+      "gini": {
+        "value": 0.519153,
+        "ci95": [
+          0.488746,
+          0.550426
+        ]
+      },
+      "ks": {
+        "value": 0.391031,
+        "ci95": [
+          0.37067,
+          0.425305
+        ]
+      },
+      "pr_auc": {
+        "value": 0.524645,
+        "ci95": [
+          0.494979,
+          0.557284
+        ]
+      },
+      "brier": {
+        "value": 0.139027,
+        "ci95": [
+          0.133269,
+          0.144548
+        ]
+      },
+      "log_loss": 0.442589,
+      "ece": 0.016681,
+      "mean_pd": 0.219667,
+      "observed_default_rate": 0.221167,
+      "auc_of_deployed_score": 0.759723
+    },
+    "calibration": {
+      "validation_hl_raw": {
+        "statistic": 12.35641,
+        "p_value": 0.135996
+      },
+      "platt_applied": false,
+      "platt_slope_intercept": [
+        0.966068,
+        -0.012026
+      ],
+      "test_raw": {
+        "brier": 0.139027,
+        "ece": 0.016681,
+        "hl": {
+          "statistic": 15.491215,
+          "p_value": 0.050269
+        },
+        "mean_pd": 0.219667
+      },
+      "test_platt": {
+        "brier": 0.138943,
+        "ece": 0.014348,
+        "hl": {
+          "statistic": 11.869152,
+          "p_value": 0.157138
+        },
+        "mean_pd": 0.223187
+      }
+    },
+    "score_bands_test": [
+      {
+        "band": 1,
+        "count": 600,
+        "bads": 411,
+        "score_min": 429,
+        "score_max": 480,
+        "goods": 189,
+        "bad_rate": 0.685,
+        "cum_pop_share": 0.1,
+        "cum_bad_capture": 0.309721,
+        "cum_good_share": 0.040445,
+        "ks_at_band": 0.269276
+      },
+      {
+        "band": 2,
+        "count": 600,
+        "bads": 248,
+        "score_min": 480,
+        "score_max": 508,
+        "goods": 352,
+        "bad_rate": 0.413333,
+        "cum_pop_share": 0.2,
+        "cum_bad_capture": 0.496609,
+        "cum_good_share": 0.115771,
+        "ks_at_band": 0.380837
+      },
+      {
+        "band": 3,
+        "count": 600,
+        "bads": 139,
+        "score_min": 508,
+        "score_max": 525,
+        "goods": 461,
+        "bad_rate": 0.231667,
+        "cum_pop_share": 0.3,
+        "cum_bad_capture": 0.601356,
+        "cum_good_share": 0.214423,
+        "ks_at_band": 0.386933
+      },
+      {
+        "band": 4,
+        "count": 600,
+        "bads": 127,
+        "score_min": 525,
+        "score_max": 536,
+        "goods": 473,
+        "bad_rate": 0.211667,
+        "cum_pop_share": 0.4,
+        "cum_bad_capture": 0.697061,
+        "cum_good_share": 0.315643,
+        "ks_at_band": 0.381418
+      },
+      {
+        "band": 5,
+        "count": 600,
+        "bads": 99,
+        "score_min": 536,
+        "score_max": 543,
+        "goods": 501,
+        "bad_rate": 0.165,
+        "cum_pop_share": 0.5,
+        "cum_bad_capture": 0.771665,
+        "cum_good_share": 0.422855,
+        "ks_at_band": 0.348811
+      },
+      {
+        "band": 6,
+        "count": 600,
+        "bads": 81,
+        "score_min": 543,
+        "score_max": 546,
+        "goods": 519,
+        "bad_rate": 0.135,
+        "cum_pop_share": 0.6,
+        "cum_bad_capture": 0.832705,
+        "cum_good_share": 0.533918,
+        "ks_at_band": 0.298787
+      },
+      {
+        "band": 7,
+        "count": 600,
+        "bads": 77,
+        "score_min": 546,
+        "score_max": 550,
+        "goods": 523,
+        "bad_rate": 0.128333,
+        "cum_pop_share": 0.7,
+        "cum_bad_capture": 0.890731,
+        "cum_good_share": 0.645838,
+        "ks_at_band": 0.244893
+      },
+      {
+        "band": 8,
+        "count": 600,
+        "bads": 58,
+        "score_min": 550,
+        "score_max": 555,
+        "goods": 542,
+        "bad_rate": 0.096667,
+        "cum_pop_share": 0.8,
+        "cum_bad_capture": 0.934439,
+        "cum_good_share": 0.761823,
+        "ks_at_band": 0.172615
+      },
+      {
+        "band": 9,
+        "count": 600,
+        "bads": 48,
+        "score_min": 555,
+        "score_max": 560,
+        "goods": 552,
+        "bad_rate": 0.08,
+        "cum_pop_share": 0.9,
+        "cum_bad_capture": 0.97061,
+        "cum_good_share": 0.879949,
+        "ks_at_band": 0.090662
+      },
+      {
+        "band": 10,
+        "count": 600,
+        "bads": 39,
+        "score_min": 560,
+        "score_max": 579,
+        "goods": 561,
+        "bad_rate": 0.065,
+        "cum_pop_share": 1.0,
+        "cum_bad_capture": 1.0,
+        "cum_good_share": 1.0,
+        "ks_at_band": 0.0
+      }
+    ],
+    "psi": {
+      "train_vs_test": 0.002279,
+      "train_vs_valid": 0.000805
+    },
+    "cutoff": {
+      "cutoff": 539.0,
+      "val_approval_rate": 0.5765,
+      "val_bad_rate_approved": 0.101185,
+      "val_profit_per_applicant": 0.2265,
+      "break_even_pd": 0.166667,
+      "cutoff_pd_equivalent": 0.142104
+    },
+    "test_at_cutoff": {
+      "approval_rate": 0.5725,
+      "bad_rate_approved": 0.10917,
+      "bad_rate_declined": 0.37115,
+      "bads_avoided_share": 0.717408,
+      "goods_declined_share": 0.345174,
+      "profit_per_applicant": 0.1975,
+      "profit_approve_all": -0.327
+    },
+    "tradeoff_test": [
+      {
+        "approval_rate": 0.5,
+        "cutoff_score": 543.0,
+        "bad_rate_approved": 0.102,
+        "bads_captured_in_declines": 0.769405
+      },
+      {
+        "approval_rate": 0.6,
+        "cutoff_score": 536.0,
+        "bad_rate_approved": 0.111667,
+        "bads_captured_in_declines": 0.697061
+      },
+      {
+        "approval_rate": 0.7,
+        "cutoff_score": 525.0,
+        "bad_rate_approved": 0.12619,
+        "bads_captured_in_declines": 0.600603
+      },
+      {
+        "approval_rate": 0.75,
+        "cutoff_score": 517.0,
+        "bad_rate_approved": 0.131778,
+        "bads_captured_in_declines": 0.553127
+      },
+      {
+        "approval_rate": 0.8,
+        "cutoff_score": 508.0,
+        "bad_rate_approved": 0.138958,
+        "bads_captured_in_declines": 0.497362
+      },
+      {
+        "approval_rate": 0.85,
+        "cutoff_score": 496.0,
+        "bad_rate_approved": 0.153137,
+        "bads_captured_in_declines": 0.411454
+      },
+      {
+        "approval_rate": 0.9,
+        "cutoff_score": 480.0,
+        "bad_rate_approved": 0.16963,
+        "bads_captured_in_declines": 0.309721
+      },
+      {
+        "approval_rate": 0.95,
+        "cutoff_score": 463.0,
+        "bad_rate_approved": 0.193509,
+        "bads_captured_in_declines": 0.168802
+      },
+      {
+        "approval_rate": 1.0,
+        "cutoff_score": 429.0,
+        "bad_rate_approved": 0.221167,
+        "bads_captured_in_declines": 0.0
+      }
+    ]
+  },
+  "xgboost": {
+    "test": {
+      "auc": {
+        "value": 0.779983,
+        "ci95": [
+          0.766052,
+          0.794136
+        ]
+      },
+      "gini": {
+        "value": 0.559966,
+        "ci95": [
+          0.532105,
+          0.588272
+        ]
+      },
+      "ks": {
+        "value": 0.426894,
+        "ci95": [
+          0.401543,
+          0.457015
+        ]
+      },
+      "pr_auc": {
+        "value": 0.561083,
+        "ci95": [
+          0.53343,
+          0.589987
+        ]
+      },
+      "brier": {
+        "value": 0.135018,
+        "ci95": [
+          0.129331,
+          0.1405
+        ]
+      },
+      "log_loss": 0.429485,
+      "ece": 0.015731,
+      "mean_pd": 0.220443,
+      "observed_default_rate": 0.221167,
+      "auc_of_deployed_score": 0.779983
+    },
+    "calibration": {
+      "validation_hl_raw": {
+        "statistic": 6.65804,
+        "p_value": 0.573936
+      },
+      "platt_applied": false,
+      "platt_slope_intercept": [
+        0.967302,
+        -0.015052
+      ],
+      "test_raw": {
+        "brier": 0.135018,
+        "ece": 0.015731,
+        "hl": {
+          "statistic": 17.040242,
+          "p_value": 0.029693
+        },
+        "mean_pd": 0.220443
+      },
+      "test_platt": {
+        "brier": 0.134954,
+        "ece": 0.014637,
+        "hl": {
+          "statistic": 13.232679,
+          "p_value": 0.104091
+        },
+        "mean_pd": 0.223048
+      }
+    },
+    "score_bands_test": [
+      {
+        "band": 1,
+        "count": 600,
+        "bads": 416,
+        "score_min": 420.073727,
+        "score_max": 478.327091,
+        "goods": 184,
+        "bad_rate": 0.693333,
+        "cum_pop_share": 0.1,
+        "cum_bad_capture": 0.313489,
+        "cum_good_share": 0.039375,
+        "ks_at_band": 0.274114
+      },
+      {
+        "band": 2,
+        "count": 600,
+        "bads": 266,
+        "score_min": 478.419023,
+        "score_max": 506.570549,
+        "goods": 334,
+        "bad_rate": 0.443333,
+        "cum_pop_share": 0.2,
+        "cum_bad_capture": 0.513941,
+        "cum_good_share": 0.11085,
+        "ks_at_band": 0.403092
+      },
+      {
+        "band": 3,
+        "count": 600,
+        "bads": 153,
+        "score_min": 506.582233,
+        "score_max": 521.271153,
+        "goods": 447,
+        "bad_rate": 0.255,
+        "cum_pop_share": 0.3,
+        "cum_bad_capture": 0.629239,
+        "cum_good_share": 0.206505,
+        "ks_at_band": 0.422733
+      },
+      {
+        "band": 4,
+        "count": 600,
+        "bads": 106,
+        "score_min": 521.291326,
+        "score_max": 530.932639,
+        "goods": 494,
+        "bad_rate": 0.176667,
+        "cum_pop_share": 0.4,
+        "cum_bad_capture": 0.709118,
+        "cum_good_share": 0.312219,
+        "ks_at_band": 0.396899
+      },
+      {
+        "band": 5,
+        "count": 600,
+        "bads": 99,
+        "score_min": 530.973269,
+        "score_max": 537.633713,
+        "goods": 501,
+        "bad_rate": 0.165,
+        "cum_pop_share": 0.5,
+        "cum_bad_capture": 0.783723,
+        "cum_good_share": 0.419431,
+        "ks_at_band": 0.364292
+      },
+      {
+        "band": 6,
+        "count": 600,
+        "bads": 102,
+        "score_min": 537.636575,
+        "score_max": 544.718033,
+        "goods": 498,
+        "bad_rate": 0.17,
+        "cum_pop_share": 0.6,
+        "cum_bad_capture": 0.860588,
+        "cum_good_share": 0.526,
+        "ks_at_band": 0.334587
+      },
+      {
+        "band": 7,
+        "count": 600,
+        "bads": 72,
+        "score_min": 544.719047,
+        "score_max": 553.026717,
+        "goods": 528,
+        "bad_rate": 0.12,
+        "cum_pop_share": 0.7,
+        "cum_bad_capture": 0.914846,
+        "cum_good_share": 0.63899,
+        "ks_at_band": 0.275856
+      },
+      {
+        "band": 8,
+        "count": 600,
+        "bads": 48,
+        "score_min": 553.085522,
+        "score_max": 562.567544,
+        "goods": 552,
+        "bad_rate": 0.08,
+        "cum_pop_share": 0.8,
+        "cum_bad_capture": 0.951017,
+        "cum_good_share": 0.757115,
+        "ks_at_band": 0.193902
+      },
+      {
+        "band": 9,
+        "count": 600,
+        "bads": 40,
+        "score_min": 562.568735,
+        "score_max": 574.884467,
+        "goods": 560,
+        "bad_rate": 0.066667,
+        "cum_pop_share": 0.9,
+        "cum_bad_capture": 0.981161,
+        "cum_good_share": 0.876953,
+        "ks_at_band": 0.104208
+      },
+      {
+        "band": 10,
+        "count": 600,
+        "bads": 25,
+        "score_min": 574.89835,
+        "score_max": 610.340865,
+        "goods": 575,
+        "bad_rate": 0.041667,
+        "cum_pop_share": 1.0,
+        "cum_bad_capture": 1.0,
+        "cum_good_share": 1.0,
+        "ks_at_band": 0.0
+      }
+    ],
+    "psi": {
+      "train_vs_test": 0.001644,
+      "train_vs_valid": 0.001104
+    },
+    "cutoff": {
+      "cutoff": 535.746671,
+      "val_approval_rate": 0.525333,
+      "val_bad_rate_approved": 0.086612,
+      "val_profit_per_applicant": 0.252333,
+      "break_even_pd": 0.166667,
+      "cutoff_pd_equivalent": 0.156412
+    },
+    "test_at_cutoff": {
+      "approval_rate": 0.5295,
+      "bad_rate_approved": 0.098521,
+      "bad_rate_declined": 0.359192,
+      "bads_avoided_share": 0.76413,
+      "goods_declined_share": 0.387117,
+      "profit_per_applicant": 0.2165,
+      "profit_approve_all": -0.327
+    },
+    "tradeoff_test": [
+      {
+        "approval_rate": 0.5,
+        "cutoff_score": 537.636575,
+        "bad_rate_approved": 0.095667,
+        "bads_captured_in_declines": 0.783723
+      },
+      {
+        "approval_rate": 0.6,
+        "cutoff_score": 530.973269,
+        "bad_rate_approved": 0.107222,
+        "bads_captured_in_declines": 0.709118
+      },
+      {
+        "approval_rate": 0.7,
+        "cutoff_score": 521.291326,
+        "bad_rate_approved": 0.117143,
+        "bads_captured_in_declines": 0.629239
+      },
+      {
+        "approval_rate": 0.75,
+        "cutoff_score": 514.853307,
+        "bad_rate_approved": 0.124,
+        "bads_captured_in_declines": 0.579503
+      },
+      {
+        "approval_rate": 0.8,
+        "cutoff_score": 506.582233,
+        "bad_rate_approved": 0.134375,
+        "bads_captured_in_declines": 0.513941
+      },
+      {
+        "approval_rate": 0.85,
+        "cutoff_score": 497.868486,
+        "bad_rate_approved": 0.15098,
+        "bads_captured_in_declines": 0.419744
+      },
+      {
+        "approval_rate": 0.9,
+        "cutoff_score": 478.419023,
+        "bad_rate_approved": 0.168704,
+        "bads_captured_in_declines": 0.313489
+      },
+      {
+        "approval_rate": 0.95,
+        "cutoff_score": 460.392266,
+        "bad_rate_approved": 0.191579,
+        "bads_captured_in_declines": 0.177091
+      },
+      {
+        "approval_rate": 1.0,
+        "cutoff_score": 420.073727,
+        "bad_rate_approved": 0.221167,
+        "bads_captured_in_declines": 0.0
+      }
+    ]
+  },
+  "comparison": {
+    "paired_bootstrap_auc_xgb_minus_scorecard": {
+      "auc_diff": 0.020406,
+      "ci95": [
+        0.013333,
+        0.027626
+      ],
+      "share_of_resamples_b_better": 1.0
+    },
+    "gini_diff": 0.040812,
+    "csi_scorecard_train_vs_test": {
+      "PAY_0": 0.001305,
+      "max_delinquency": 0.001156,
+      "PAY_3": 7.6e-05,
+      "PAY_5": 0.0002,
+      "months_zero_payment": 0.000496,
+      "LIMIT_BAL": 0.001191,
+      "PAY_AMT2": 0.000736,
+      "PAY_AMT3": 0.00083,
+      "util_avg": 0.000498,
+      "PAY_AMT5": 0.001538,
+      "bill_trend_to_limit": 5e-05,
+      "pay_amt_avg_to_limit": 0.000192
+    }
+  },
+  "cutoff_assumptions": {
+    "gain_good": 1.0,
+    "loss_bad": 5.0,
+    "break_even_pd": 0.166667,
+    "chosen_on": "validation",
+    "rule": "approve if score >= cutoff; maximise (gain*goods - loss*bads)"
+  },
+  "explainability": {
+    "xgb_global_mean_abs_shap_top15": {
+      "delay_0": 0.400292,
+      "max_delinquency": 0.197562,
+      "months_delinquent": 0.188059,
+      "BILL_AMT1": 0.132842,
+      "LIMIT_BAL": 0.111474,
+      "util_max": 0.09328,
+      "util_avg": 0.082707,
+      "pay_ratio_min": 0.079184,
+      "PAY_AMT2": 0.077637,
+      "pay_amt_avg_to_limit": 0.076862,
+      "util_1": 0.071467,
+      "bill_trend_to_limit": 0.071275,
+      "BILL_AMT5": 0.06836,
+      "pay_ratio_avg": 0.063709,
+      "PAY_AMT1": 0.06235
+    },
+    "declined_examples": [
+      {
+        "test_row": 4622,
+        "scorecard_score": 502,
+        "xgb_score": 501.0,
+        "xgb_pd": 0.38,
+        "actual_default": 0,
+        "xgb_reason_1": "Severity of past delinquency [max_delinquency=2, +0.27 log-odds]",
+        "xgb_reason_2": "Size of the credit line [LIMIT_BAL=1e+04, +0.19 log-odds]",
+        "xgb_reason_3": "Number of months with a late payment [months_delinquent=2, +0.18 log-odds]",
+        "scorecard_reason_1": "max_delinquency (-15 pts)",
+        "scorecard_reason_2": "LIMIT_BAL (-15 pts)",
+        "scorecard_reason_3": "PAY_5 (-10 pts)"
+      },
+      {
+        "test_row": 2641,
+        "scorecard_score": 498,
+        "xgb_score": 499.0,
+        "xgb_pd": 0.398,
+        "actual_default": 1,
+        "xgb_reason_1": "Statement balance level [BILL_AMT1=0, +0.29 log-odds]",
+        "xgb_reason_2": "Months with no payment made [months_zero_payment=6, +0.17 log-odds]",
+        "xgb_reason_3": "Low repayment amounts relative to the limit [pay_amt_avg_to_limit=0, +0.17 log-odds]",
+        "scorecard_reason_1": "PAY_0 (-25 pts)",
+        "scorecard_reason_2": "pay_amt_avg_to_limit (-16 pts)",
+        "scorecard_reason_3": "max_delinquency (-8 pts)"
+      },
+      {
+        "test_row": 3938,
+        "scorecard_score": 516,
+        "xgb_score": 495.0,
+        "xgb_pd": 0.434,
+        "actual_default": 0,
+        "xgb_reason_1": "Severity of past delinquency [max_delinquency=2, +0.24 log-odds]",
+        "xgb_reason_2": "Statement balance level [BILL_AMT1=231, +0.21 log-odds]",
+        "xgb_reason_3": "Number of months with a late payment [months_delinquent=2, +0.17 log-odds]",
+        "scorecard_reason_1": "max_delinquency (-15 pts)",
+        "scorecard_reason_2": "PAY_AMT3 (-8 pts)",
+        "scorecard_reason_3": "PAY_0 (-7 pts)"
+      },
+      {
+        "test_row": 506,
+        "scorecard_score": 527,
+        "xgb_score": 520.0,
+        "xgb_pd": 0.245,
+        "actual_default": 0,
+        "xgb_reason_1": "Severity of past delinquency [max_delinquency=2, +0.30 log-odds]",
+        "xgb_reason_2": "Number of months with a late payment [months_delinquent=2, +0.22 log-odds]",
+        "xgb_reason_3": "Statement balance level [BILL_AMT1=1.18e+03, +0.19 log-odds]",
+        "scorecard_reason_1": "max_delinquency (-15 pts)",
+        "scorecard_reason_2": "LIMIT_BAL (-9 pts)",
+        "scorecard_reason_3": "months_zero_payment (-6 pts)"
+      },
+      {
+        "test_row": 2597,
+        "scorecard_score": 483,
+        "xgb_score": 490.0,
+        "xgb_pd": 0.478,
+        "actual_default": 1,
+        "xgb_reason_1": "Recent payment(s) past due [delay_0=2, +1.21 log-odds]",
+        "xgb_reason_2": "Severity of past delinquency [max_delinquency=2, +0.29 log-odds]",
+        "xgb_reason_3": "Number of months with a late payment [months_delinquent=2, +0.17 log-odds]",
+        "scorecard_reason_1": "PAY_0 (-53 pts)",
+        "scorecard_reason_2": "max_delinquency (-15 pts)",
+        "scorecard_reason_3": "months_zero_payment (-6 pts)"
+      }
+    ],
+    "decision_agreement": {
+      "both_approve": 2869,
+      "both_decline": 2257,
+      "only_scorecard_approves": 566,
+      "only_xgb_approves": 308,
+      "default_rate_only_xgb_approves": 0.175325,
+      "default_rate_only_scorecard_approves": 0.204947
+    }
+  },
+  "fairness": {
+    "note": "SEX, MARRIAGE, AGE excluded from both models; disparity measured on test at the validation-chosen cut-offs",
+    "flags_air_below_0_8": [
+      {
+        "dimension": "AGE band",
+        "model": "Scorecard",
+        "group": "<=25",
+        "approval_rate": 0.423729,
+        "adverse_impact_ratio": 0.69883,
+        "observed_default_rate": 0.255541,
+        "good_approval_rate": 0.499124
+      },
+      {
+        "dimension": "AGE band",
+        "model": "XGBoost",
+        "group": "<=25",
+        "approval_rate": 0.387223,
+        "adverse_impact_ratio": 0.677165,
+        "observed_default_rate": 0.255541,
+        "good_approval_rate": 0.467601
+      }
+    ],
+    "by_sex": {
+      "Scorecard": [
+        {
+          "group": "female",
+          "n": 3598,
+          "observed_default_rate": 0.212896,
+          "mean_pd": 0.216759,
+          "approval_rate": 0.576709,
+          "bad_rate_approved": 0.105542,
+          "auc_within_group": 0.758664,
+          "good_approval_rate": 0.655367,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "male",
+          "n": 2402,
+          "observed_default_rate": 0.233555,
+          "mean_pd": 0.224023,
+          "approval_rate": 0.566195,
+          "bad_rate_approved": 0.114706,
+          "auc_within_group": 0.760388,
+          "good_approval_rate": 0.653992,
+          "adverse_impact_ratio": 0.981768
+        }
+      ],
+      "XGBoost": [
+        {
+          "group": "female",
+          "n": 3598,
+          "observed_default_rate": 0.212896,
+          "mean_pd": 0.215992,
+          "approval_rate": 0.5403,
+          "bad_rate_approved": 0.095679,
+          "auc_within_group": 0.782307,
+          "good_approval_rate": 0.620763,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "male",
+          "n": 2402,
+          "observed_default_rate": 0.233555,
+          "mean_pd": 0.22711,
+          "approval_rate": 0.513322,
+          "bad_rate_approved": 0.103001,
+          "auc_within_group": 0.775758,
+          "good_approval_rate": 0.60076,
+          "adverse_impact_ratio": 0.950069
+        }
+      ]
+    },
+    "by_age_band": {
+      "Scorecard": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.205752,
+          "approval_rate": 0.60634,
+          "bad_rate_approved": 0.095301,
+          "auc_within_group": 0.76192,
+          "good_approval_rate": 0.682817,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.209331,
+          "approval_rate": 0.602254,
+          "bad_rate_approved": 0.115996,
+          "auc_within_group": 0.758397,
+          "good_approval_rate": 0.685776,
+          "adverse_impact_ratio": 0.99326
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.223792,
+          "approval_rate": 0.550761,
+          "bad_rate_approved": 0.124424,
+          "auc_within_group": 0.750946,
+          "good_approval_rate": 0.644068,
+          "adverse_impact_ratio": 0.908337
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.239203,
+          "approval_rate": 0.539326,
+          "bad_rate_approved": 0.135417,
+          "auc_within_group": 0.735754,
+          "good_approval_rate": 0.628788,
+          "adverse_impact_ratio": 0.889477
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.280025,
+          "approval_rate": 0.423729,
+          "bad_rate_approved": 0.123077,
+          "auc_within_group": 0.761754,
+          "good_approval_rate": 0.499124,
+          "adverse_impact_ratio": 0.69883
+        }
+      ],
+      "XGBoost": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.203116,
+          "approval_rate": 0.57183,
+          "bad_rate_approved": 0.087018,
+          "auc_within_group": 0.783154,
+          "good_approval_rate": 0.64985,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.211196,
+          "approval_rate": 0.553239,
+          "bad_rate_approved": 0.105906,
+          "auc_within_group": 0.772504,
+          "good_approval_rate": 0.637155,
+          "adverse_impact_ratio": 0.96749
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.231454,
+          "approval_rate": 0.494924,
+          "bad_rate_approved": 0.123077,
+          "auc_within_group": 0.774491,
+          "good_approval_rate": 0.579661,
+          "adverse_impact_ratio": 0.865509
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.242246,
+          "approval_rate": 0.466292,
+          "bad_rate_approved": 0.084337,
+          "auc_within_group": 0.765152,
+          "good_approval_rate": 0.575758,
+          "adverse_impact_ratio": 0.815439
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.281766,
+          "approval_rate": 0.387223,
+          "bad_rate_approved": 0.10101,
+          "auc_within_group": 0.789011,
+          "good_approval_rate": 0.467601,
+          "adverse_impact_ratio": 0.677165
+        }
+      ]
+    }
+  }
+}

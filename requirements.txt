@@ -1,0 +1,14 @@
+# Python 3.12. On macOS, xgboost needs the OpenMP runtime (conda: llvm-openmp; or brew install libomp).
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+statsmodels==0.14.5
+xgboost==3.1.2
+shap==0.50.0
+matplotlib==3.10.7
+xlrd==2.0.2
+requests==2.32.5
+jupyter==1.1.1
+nbconvert==7.16.6
+ipykernel==7.1.0

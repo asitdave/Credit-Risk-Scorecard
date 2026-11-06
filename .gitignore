@@ -1,0 +1,10 @@
+# data is downloaded by src/download_data.py, never committed
+data/raw/*
+!data/raw/.gitkeep
+artifacts/
+.env-credit/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
