@@ -87,7 +87,31 @@ Every dropped candidate and the reason it was dropped is recorded in `metrics.js
 - **Cut-off economics.** The cut-off uses unit economics: an approved good earns +1, an approved bad loses −5. That makes the break-even PD 16.7%.
 - **Fairness by sex: no issue.** The adverse impact ratio (AIR) is 0.98 for the scorecard and 0.95 for XGBoost.
 - **Fairness by age: flagged.** Applicants aged ≤ 25 have an AIR of 0.70 (scorecard) and 0.68 (XGBoost), even though age is excluded. Part of the gap is real risk (default rate 25.6% vs 19.7% for ages 26–35). But goods in this group are also approved less often, so there is a proxy effect, plausibly through LIMIT_BAL. It is escalated in the [governance note](docs/MODEL_GOVERNANCE.md).
-- **Recommendation.** Keep the scorecard as champion. Run XGBoost in shadow mode until its uplift is confirmed out-of-time and the age finding is resolved.
+- **Fix tested.** A scorecard without credit-limit information or EDUCATION brings the age ratio to 0.85 at no significant AUC cost (see the next section).
+- **Recommendation.** Make that variant the champion. Run XGBoost in shadow mode until its uplift is confirmed out-of-time and it gets the same treatment.
+
+## Fixing the age disparity: a scorecard without credit-limit information
+
+The champion excludes AGE but still approves applicants aged ≤ 25 at 0.70× the rate of 26–35 year olds. The cause is the credit limit: it is set by the bank and grows with age (median limit 50k for ≤ 25 vs 150k for 26–35), and it also enters the scorecard through the ratios that divide by it. [Notebook 06](notebooks/06_less_discriminatory_alternative.ipynb) rebuilds the scorecard end-to-end with less limit information:
+
+| Variant (each gets its own cut-off, chosen on validation) | Test AUC (Δ vs baseline, 95% CI) | AIR ≤ 25, validation | AIR ≤ 25, test (95% CI) | AIR / bad rate at the baseline's 57.3% approval rate | Profit per applicant at own cut-off |
+|---|---|---|---|---|---|
+| baseline (champion) | 0.760 | 0.70 | 0.70 [0.64, 0.77] | 0.70 / 10.9% | +0.198 |
+| drop LIMIT_BAL (EDUCATION enters) | 0.762 (+0.002 [−0.001, +0.005]) | 0.80 | 0.78 [0.72, 0.84] | 0.74 / 11.0% | +0.197 |
+| drop all limit information (EDUCATION enters) | 0.758 (−0.002 [−0.007, +0.003]) | 0.84 | 0.81 [0.75, 0.88] | 0.82 / 10.6% | +0.204 |
+| **drop all limit information + EDUCATION** | **0.755 (−0.004 [−0.009, +0.001])** | **0.87** | **0.85 [0.79, 0.91]** | **0.82 / 10.9%** | +0.192 |
+
+"All limit information" means LIMIT_BAL, util_1, util_avg, util_max, util_trend, pay_amt_avg_to_limit and bill_trend_to_limit.
+
+- **Dropping LIMIT_BAL alone is not enough.** The limit still enters through the ratios.
+- **The last variant is the candidate less-discriminatory alternative.**
+  - It passes the four-fifths threshold on validation, on test, and at a matched approval rate.
+  - Its AUC loss is not statistically significant (the CI includes 0).
+  - At the same approval rate its bad rate is the same as the champion's (10.9%).
+  - Its lower profit at its own cut-off comes from the cut-off landing on a flat stretch of the profit curve; at a matched approval rate the bad rate, and therefore the profit, is the same.
+  - Sex disparity stays fine (AIR 0.985).
+  - It has 10 characteristics, all delinquency and payment behaviour. Points table: [`reports/scorecard_points_no_limit_info_no_edu.csv`](reports/scorecard_points_no_limit_info_no_edu.csv).
+- **Caveats.** Only 767 test applicants are aged ≤ 25, so the CIs are wide. The variant was chosen with validation as well as test evidence, but not out-of-time. The XGBoost challenger has not been given the same treatment yet.
 
 The figures are in [`reports/figures/`](reports/figures):
 - information value and WoE per characteristic;
@@ -95,6 +119,7 @@ The figures are in [`reports/figures/`](reports/figures):
 - reliability before and after calibration;
 - bad rate by decile, score distributions with the cut-off;
 - profit and approval trade-off, PSI;
+- age disparity vs AUC cost of the scorecard variants;
 - SHAP beeswarm and a waterfall for a declined applicant.
 
 The decile tables are in `reports/score_bands_*.csv`. Adverse-action reason codes for five declined test applicants, from both models, are in notebook 05 and in `metrics.json` → `explainability`.
@@ -115,8 +140,10 @@ src/
   evaluation.py       AUC/Gini/KS/PR-AUC/Brier/ECE/HL, bootstrap CIs, deciles, PSI/CSI, Platt, profit cut-off
   explain.py          SHAP + adverse-action reason codes
   fairness.py         disparity table (approval rate, AIR, equal-opportunity view)
+  lda.py              scorecard variants without limit information, compared on AUC / profit / age AIR
   plots.py, reporting.py
 notebooks/            01 data → 02 scorecard → 03 XGBoost → 04 test evaluation → 05 explainability & fairness
+                      → 06 less-discriminatory alternative
 reports/              metrics.json, figures/, IV table, points table, decile tables
 docs/MODEL_GOVERNANCE.md
 ```
@@ -137,7 +164,7 @@ conda create -y -p ./.env-credit -c conda-forge python=3.12 llvm-openmp
 PYTHON=./.env-credit/bin/python ./run_all.sh
 ```
 
-`run_all.sh` downloads and verifies the data, then executes the five notebooks in place. On a laptop this takes a few minutes, mostly the 40-candidate XGBoost search and the bootstraps. The run is deterministic: two consecutive runs produced an identical `metrics.json`.
+`run_all.sh` downloads and verifies the data, then executes the six notebooks in place. On a laptop this takes a few minutes, mostly the 40-candidate XGBoost search and the bootstraps. The run is deterministic: two consecutive runs produced an identical `metrics.json`.
 
 ## Limitations
 
@@ -145,4 +172,4 @@ PYTHON=./.env-credit/bin/python ./run_all.sh
 - **One bank, one 6-month window** (Taiwan, 2005, during its card-debt crisis), a **1-month outcome window**, and no bureau, application or macro data. The model cannot be transferred as it stands to a 12-month regulatory PD (IFRS 9 / IRB).
 - **The label definition and the PAY_* encoding are undocumented.** The PAY code-1 drift suggests the encoding changed over time.
 - **Assumed economics.** The profit figures depend on the assumed 1 : 5 gain-to-loss ratio.
-- **Limited fairness checks.** They cover outcomes by sex and age only. A full assessment would test proxies and less-discriminatory alternatives.
+- **Limited fairness checks.** They cover outcomes by sex and age only. The less-discriminatory-alternative search covers the scorecard only, along one proxy (the credit limit).

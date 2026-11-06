@@ -13,6 +13,7 @@ This is a model-documentation summary in the format a model-validation team woul
 | Intended use (illustrative) | rank accounts by risk to keep or extend the credit line versus restrict it; the same mechanics apply to origination |
 | Not intended for | IFRS 9 ECL staging or Basel IRB capital (these need a 12-month or lifetime PD, through-the-cycle calibration and default-definition alignment such as 90 DPD / unlikeliness to pay); application decisions on new-to-bank customers |
 | Champion | WoE logistic-regression scorecard: 12 characteristics, points scale 600 at 50:1, PDO 20 |
+| Proposed replacement | The same scorecard method without credit-limit information or EDUCATION: 10 characteristics (section 6) |
 | Challenger | XGBoost with 16 monotone constraints, 49 features |
 
 ## 2. Data and key assumptions
@@ -91,10 +92,17 @@ Both cut-offs sit below the 16.7% break-even PD. Profit is maximised over observ
   - Applicants aged ≤ 25 are approved at 42.4% (scorecard) and 38.7% (XGBoost), against 60.6% and 57.2% for ages 26–35. That is an AIR of **0.70 and 0.68**, below the four-fifths threshold.
   - Part of the gap is explained by risk: the observed default rate is 25.6% for ages ≤ 25 versus 19.7% for 26–35.
   - But **goods** aged ≤ 25 are also approved much less often (50% vs 68% for the scorecard). This points to proxy effects, most plausibly LIMIT_BAL, since young customers get low limits.
-  - Excluding age as an input therefore does not remove age disparity. Before any use, this needs:
-    - a documented business-necessity assessment of LIMIT_BAL and the other drivers;
-    - a search for less-discriminatory alternatives, e.g. a scorecard without LIMIT_BAL, or limit-relative features only;
-    - sign-off by the model-risk committee.
+  - Excluding age as an input therefore does not remove age disparity.
+- **Less-discriminatory alternative (notebook 06).** The scorecard was rebuilt without LIMIT_BAL, then also without the limit-relative features, then also without EDUCATION, which enters once the limit is removed.
+  - Median credit limit is 50k for ages ≤ 25 versus 150k for ages 26–35, so the limit is a strong age proxy.
+  - Dropping LIMIT_BAL alone raises the test AIR to only 0.78, because the limit still enters through utilisation and the payment/limit ratios.
+  - Dropping **all limit information plus EDUCATION** gives an AIR of 0.87 on validation and **0.85 [0.79, 0.91] on test**. At the champion's 57.3% approval rate the AIR is 0.82, with the same 10.9% bad rate among approved accounts.
+  - The AUC cost is −0.004 (paired-bootstrap CI [−0.009, +0.001]), not significant.
+  - Sex AIR stays at 0.985.
+  - **This variant is the documented less-discriminatory alternative.** It discriminates about as well and approves equally safe accounts at the same rate, so the business-necessity case for keeping LIMIT_BAL is weak.
+  - Open items:
+    - apply the same treatment to the XGBoost challenger, which still uses the limit;
+    - confirm the result out-of-time, given only 767 test applicants aged ≤ 25.
 - These are quick checks, not a full fairness assessment.
 
 ## 7. Explainability
@@ -165,9 +173,13 @@ Both cut-offs sit below the 16.7% break-even PD. Profit is maximised over observ
 The challenger is better on every test metric: +0.041 Gini, with a confidence interval that excludes zero, lower Brier, and +0.019 profit per applicant (about +10% relative to the scorecard's +0.198). It has no worse disparity by sex, and slightly worse disparity by age.
 
 **Recommendation**
-- Keep the **scorecard as the production champion** for now. It is transparent, stable, and easier to defend under GDPR Art. 22 and the AI Act.
+- **Replace the champion with the less-discriminatory scorecard** (no credit-limit information, no EDUCATION; section 6).
+  - Its loss in discrimination is not statistically significant (AUC −0.004).
+  - It approves equally safe accounts at the same approval rate.
+  - It clears the four-fifths test for age.
+  - It is transparent and easy to defend under GDPR Art. 22 and the AI Act.
 - Run XGBoost in **shadow mode**, scoring live traffic, to collect out-of-time evidence of the uplift.
 - Promote XGBoost only if:
   - the uplift persists out-of-time;
-  - the age-disparity finding is resolved for both models;
+  - a limit-free XGBoost variant also passes the age-disparity check;
   - the SHAP reason codes pass a review of whether customers can understand them.

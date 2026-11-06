@@ -2350,5 +2350,436 @@
         }
       ]
     }
+  },
+  "less_discriminatory_alternative": {
+    "motivation": "baseline scorecard AIR(<=25 vs 26-35) below 0.8 although AGE is excluded; LIMIT_BAL acts as an age proxy",
+    "variants": [
+      {
+        "variant": "baseline",
+        "dropped": [],
+        "n_features": 12,
+        "features": [
+          "PAY_0",
+          "max_delinquency",
+          "PAY_3",
+          "PAY_5",
+          "months_zero_payment",
+          "LIMIT_BAL",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "util_avg",
+          "PAY_AMT5",
+          "bill_trend_to_limit",
+          "pay_amt_avg_to_limit"
+        ],
+        "test_auc": 0.759577,
+        "test_gini": 0.519153,
+        "auc_diff_vs_baseline": 0.0,
+        "auc_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoff": 539.0,
+        "test_approval_rate": 0.5725,
+        "test_bad_rate_approved": 0.10917,
+        "test_profit_per_applicant": 0.1975,
+        "valid_air_le25": 0.699591,
+        "test_air_le25": 0.69883,
+        "test_air_le25_ci95": [
+          0.636071,
+          0.765234
+        ],
+        "test_air_le25_at_baseline_approval_rate": 0.69883,
+        "test_bad_rate_at_baseline_approval_rate": 0.10917
+      },
+      {
+        "variant": "no_LIMIT_BAL",
+        "dropped": [
+          "LIMIT_BAL"
+        ],
+        "n_features": 14,
+        "features": [
+          "PAY_0",
+          "max_delinquency",
+          "PAY_3",
+          "PAY_5",
+          "months_zero_payment",
+          "pay_ratio_1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT6",
+          "util_avg",
+          "PAY_AMT5",
+          "bill_trend_to_limit",
+          "pay_amt_avg_to_limit",
+          "EDUCATION"
+        ],
+        "test_auc": 0.761863,
+        "test_gini": 0.523726,
+        "auc_diff_vs_baseline": 0.002287,
+        "auc_diff_ci95": [
+          -0.000537,
+          0.005099
+        ],
+        "cutoff": 535.0,
+        "test_approval_rate": 0.610667,
+        "test_bad_rate_approved": 0.112991,
+        "test_profit_per_applicant": 0.196667,
+        "valid_air_le25": 0.798852,
+        "test_air_le25": 0.7827,
+        "test_air_le25_ci95": [
+          0.724697,
+          0.841068
+        ],
+        "test_air_le25_at_baseline_approval_rate": 0.743002,
+        "test_bad_rate_at_baseline_approval_rate": 0.109753
+      },
+      {
+        "variant": "no_limit_info",
+        "dropped": [
+          "LIMIT_BAL",
+          "util_1",
+          "util_avg",
+          "util_max",
+          "util_trend",
+          "pay_amt_avg_to_limit",
+          "bill_trend_to_limit"
+        ],
+        "n_features": 12,
+        "features": [
+          "PAY_0",
+          "max_delinquency",
+          "PAY_3",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "pay_ratio_avg",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT6",
+          "EDUCATION"
+        ],
+        "test_auc": 0.758035,
+        "test_gini": 0.51607,
+        "auc_diff_vs_baseline": -0.001542,
+        "auc_diff_ci95": [
+          -0.006545,
+          0.003379
+        ],
+        "cutoff": 541.0,
+        "test_approval_rate": 0.544167,
+        "test_bad_rate_approved": 0.104135,
+        "test_profit_per_applicant": 0.204167,
+        "valid_air_le25": 0.835259,
+        "test_air_le25": 0.813961,
+        "test_air_le25_ci95": [
+          0.746858,
+          0.881277
+        ],
+        "test_air_le25_at_baseline_approval_rate": 0.82262,
+        "test_bad_rate_at_baseline_approval_rate": 0.106259
+      },
+      {
+        "variant": "no_limit_info_no_edu",
+        "dropped": [
+          "LIMIT_BAL",
+          "util_1",
+          "util_avg",
+          "util_max",
+          "util_trend",
+          "pay_amt_avg_to_limit",
+          "bill_trend_to_limit",
+          "EDUCATION"
+        ],
+        "n_features": 10,
+        "features": [
+          "PAY_0",
+          "max_delinquency",
+          "PAY_3",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "pay_ratio_avg",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT6"
+        ],
+        "test_auc": 0.75541,
+        "test_gini": 0.510821,
+        "auc_diff_vs_baseline": -0.004166,
+        "auc_diff_ci95": [
+          -0.009084,
+          0.000857
+        ],
+        "cutoff": 534.0,
+        "test_approval_rate": 0.642667,
+        "test_bad_rate_approved": 0.116961,
+        "test_profit_per_applicant": 0.191667,
+        "valid_air_le25": 0.874761,
+        "test_air_le25": 0.851075,
+        "test_air_le25_ci95": [
+          0.794268,
+          0.909898
+        ],
+        "test_air_le25_at_baseline_approval_rate": 0.815002,
+        "test_bad_rate_at_baseline_approval_rate": 0.108588
+      }
+    ],
+    "age_tables": {
+      "baseline": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.205752,
+          "approval_rate": 0.60634,
+          "bad_rate_approved": 0.095301,
+          "auc_within_group": 0.76192,
+          "good_approval_rate": 0.682817,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.209331,
+          "approval_rate": 0.602254,
+          "bad_rate_approved": 0.115996,
+          "auc_within_group": 0.758397,
+          "good_approval_rate": 0.685776,
+          "adverse_impact_ratio": 0.99326
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.223792,
+          "approval_rate": 0.550761,
+          "bad_rate_approved": 0.124424,
+          "auc_within_group": 0.750946,
+          "good_approval_rate": 0.644068,
+          "adverse_impact_ratio": 0.908337
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.239203,
+          "approval_rate": 0.539326,
+          "bad_rate_approved": 0.135417,
+          "auc_within_group": 0.735754,
+          "good_approval_rate": 0.628788,
+          "adverse_impact_ratio": 0.889477
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.280025,
+          "approval_rate": 0.423729,
+          "bad_rate_approved": 0.123077,
+          "auc_within_group": 0.761754,
+          "good_approval_rate": 0.499124,
+          "adverse_impact_ratio": 0.69883
+        }
+      ],
+      "no_LIMIT_BAL": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.205548,
+          "approval_rate": 0.639647,
+          "bad_rate_approved": 0.099122,
+          "auc_within_group": 0.76442,
+          "good_approval_rate": 0.717283,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.211792,
+          "approval_rate": 0.63493,
+          "bad_rate_approved": 0.116238,
+          "auc_within_group": 0.762253,
+          "good_approval_rate": 0.722787,
+          "adverse_impact_ratio": 0.992625
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.225507,
+          "approval_rate": 0.583756,
+          "bad_rate_approved": 0.134783,
+          "auc_within_group": 0.755162,
+          "good_approval_rate": 0.674576,
+          "adverse_impact_ratio": 0.912623
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.240353,
+          "approval_rate": 0.55618,
+          "bad_rate_approved": 0.131313,
+          "auc_within_group": 0.732131,
+          "good_approval_rate": 0.651515,
+          "adverse_impact_ratio": 0.869511
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.272529,
+          "approval_rate": 0.500652,
+          "bad_rate_approved": 0.130208,
+          "auc_within_group": 0.757631,
+          "good_approval_rate": 0.584939,
+          "adverse_impact_ratio": 0.7827
+        }
+      ],
+      "no_limit_info": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.205419,
+          "approval_rate": 0.573435,
+          "bad_rate_approved": 0.086074,
+          "auc_within_group": 0.765108,
+          "good_approval_rate": 0.652348,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.212645,
+          "approval_rate": 0.55493,
+          "bad_rate_approved": 0.113706,
+          "auc_within_group": 0.750205,
+          "good_approval_rate": 0.633527,
+          "adverse_impact_ratio": 0.967729
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.225677,
+          "approval_rate": 0.519036,
+          "bad_rate_approved": 0.119804,
+          "auc_within_group": 0.757238,
+          "good_approval_rate": 0.610169,
+          "adverse_impact_ratio": 0.905134
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.239487,
+          "approval_rate": 0.47191,
+          "bad_rate_approved": 0.130952,
+          "auc_within_group": 0.711957,
+          "good_approval_rate": 0.55303,
+          "adverse_impact_ratio": 0.822953
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.266839,
+          "approval_rate": 0.466754,
+          "bad_rate_approved": 0.125698,
+          "auc_within_group": 0.754579,
+          "good_approval_rate": 0.548161,
+          "adverse_impact_ratio": 0.813961
+        }
+      ],
+      "no_limit_info_no_edu": [
+        {
+          "group": "26-35",
+          "n": 2492,
+          "observed_default_rate": 0.196629,
+          "mean_pd": 0.206887,
+          "approval_rate": 0.663323,
+          "bad_rate_approved": 0.098609,
+          "auc_within_group": 0.761261,
+          "good_approval_rate": 0.744256,
+          "adverse_impact_ratio": 1.0
+        },
+        {
+          "group": "36-45",
+          "n": 1775,
+          "observed_default_rate": 0.223662,
+          "mean_pd": 0.212228,
+          "approval_rate": 0.656338,
+          "bad_rate_approved": 0.127039,
+          "auc_within_group": 0.748686,
+          "good_approval_rate": 0.738026,
+          "adverse_impact_ratio": 0.98947
+        },
+        {
+          "group": "46-55",
+          "n": 788,
+          "observed_default_rate": 0.251269,
+          "mean_pd": 0.223006,
+          "approval_rate": 0.626904,
+          "bad_rate_approved": 0.133603,
+          "auc_within_group": 0.756467,
+          "good_approval_rate": 0.725424,
+          "adverse_impact_ratio": 0.945096
+        },
+        {
+          "group": "56+",
+          "n": 178,
+          "observed_default_rate": 0.258427,
+          "mean_pd": 0.237258,
+          "approval_rate": 0.623596,
+          "bad_rate_approved": 0.144144,
+          "auc_within_group": 0.713356,
+          "good_approval_rate": 0.719697,
+          "adverse_impact_ratio": 0.940109
+        },
+        {
+          "group": "<=25",
+          "n": 767,
+          "observed_default_rate": 0.255541,
+          "mean_pd": 0.266075,
+          "approval_rate": 0.564537,
+          "bad_rate_approved": 0.133949,
+          "auc_within_group": 0.752582,
+          "good_approval_rate": 0.656743,
+          "adverse_impact_ratio": 0.851075
+        }
+      ]
+    },
+    "candidate": "no_limit_info_no_edu",
+    "candidate_sex_table": [
+      {
+        "group": "female",
+        "n": 3598,
+        "observed_default_rate": 0.212896,
+        "mean_pd": 0.216437,
+        "approval_rate": 0.638688,
+        "bad_rate_approved": 0.110966,
+        "auc_within_group": 0.754165,
+        "good_approval_rate": 0.721398,
+        "adverse_impact_ratio": 0.984678
+      },
+      {
+        "group": "male",
+        "n": 2402,
+        "observed_default_rate": 0.233555,
+        "mean_pd": 0.222967,
+        "approval_rate": 0.648626,
+        "bad_rate_approved": 0.125802,
+        "auc_within_group": 0.756963,
+        "good_approval_rate": 0.739815,
+        "adverse_impact_ratio": 1.0
+      }
+    ]
   }
 }
